@@ -30,8 +30,15 @@ dev = ["pytest>=7"]
 [project.scripts]
 caption-geometry-engine = "caption_geometry_engine.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["caption_geometry_engine", "caption_geometry_engine.config"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"caption_geometry_engine.config" = "config"
+
+[tool.setuptools.package-data]
+"caption_geometry_engine.config" = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

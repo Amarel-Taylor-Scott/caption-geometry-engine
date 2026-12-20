@@ -255,6 +255,7 @@ def discover_config_dir(explicit: str | Path | None = None) -> Path:
     candidates: list[Path] = []
     if explicit is not None:
         candidates.append(Path(explicit))
+    candidates.append(Path(__file__).resolve().parent / "config")
     package_root = Path(__file__).resolve().parent.parent.parent
     candidates.append(package_root / "config")
     share_dir = Path(sys.prefix)

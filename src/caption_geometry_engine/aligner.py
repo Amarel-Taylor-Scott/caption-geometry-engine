@@ -5,12 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 import difflib
 import re
+import unicodedata
 from typing import Any
 
 from .grid_runtime import ResolvedConfig, load_config
 from .rebalancer import WordToken
 
-_ALNUM_RE = re.compile(r"[^a-z0-9]+")
+_ALNUM_RE = re.compile(r"[\W_]+", re.UNICODE)
 
 
 @dataclass(frozen=True)
@@ -68,7 +69,7 @@ class AlignmentResult:
 
 
 def _normalize_token(text: str) -> str:
-    return _ALNUM_RE.sub("", text.lower())
+    return _ALNUM_RE.sub("", unicodedata.normalize("NFKC", text).casefold())
 
 
 def _tokenize_script(script_text: str) -> list[str]:

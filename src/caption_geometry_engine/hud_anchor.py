@@ -5,12 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 import difflib
 import re
+import unicodedata
 from typing import Any
 
 from .grid_runtime import ResolvedConfig, load_config
 from .rebalancer import WordToken
 
-_NORM_RE = re.compile(r"[^a-z0-9]+")
+_NORM_RE = re.compile(r"[\W_]+", re.UNICODE)
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,14 @@ class HudAnchorResult:
 
 
 def _norm_tokens(text: str) -> list[str]:
-    return [tok for tok in (_NORM_RE.sub("", part.lower()) for part in text.split()) if tok]
+    return [
+        tok
+        for tok in (
+            _NORM_RE.sub("", unicodedata.normalize("NFKC", part).casefold())
+            for part in text.split()
+        )
+        if tok
+    ]
 
 
 def _score_window(
@@ -114,7 +122,10 @@ def anchor_hud_labels(
     ratio_precision = int(cfg.const("ratio_precision"))
 
     ordered_words = sorted(words, key=lambda word: (word.start, word.end))
-    word_norms = [_NORM_RE.sub("", word.text.lower()) for word in ordered_words]
+    word_norms = [
+        _NORM_RE.sub("", unicodedata.normalize("NFKC", word.text).casefold())
+        for word in ordered_words
+    ]
     timeline_end = (
         float(total_duration_sec)
         if total_duration_sec is not None
