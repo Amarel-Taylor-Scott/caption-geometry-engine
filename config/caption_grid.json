@@ -1,0 +1,549 @@
+{
+  "schema_id": "urn:universal:node-grid:caption-geometry:v1",
+  "grid_id": "caption-geometry-grid",
+  "generation": 1,
+  "default_regime": "default",
+  "lifecycle_order": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "axes": {
+    "min_words_per_cue": {
+      "kind": "integer_range",
+      "low": 1,
+      "high": 4,
+      "step": 1
+    },
+    "target_words_per_cue": {
+      "kind": "integer_range",
+      "low": 2,
+      "high": 8,
+      "step": 1
+    },
+    "max_words_per_cue": {
+      "kind": "integer_range",
+      "low": 3,
+      "high": 12,
+      "step": 1
+    },
+    "max_cue_chars": {
+      "kind": "integer_range",
+      "low": 16,
+      "high": 84,
+      "step": 2
+    },
+    "min_cue_duration_sec": {
+      "kind": "float_range",
+      "low": 0.15,
+      "high": 1.2,
+      "step": 0.05
+    },
+    "max_cue_duration_sec": {
+      "kind": "float_range",
+      "low": 1.5,
+      "high": 8.0,
+      "step": 0.25
+    },
+    "min_cue_gap_sec": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.25,
+      "step": 0.01
+    },
+    "max_expand_duration_sec": {
+      "kind": "float_range",
+      "low": 0.05,
+      "high": 1.5,
+      "step": 0.05
+    },
+    "forbid_single_word_orphan": {
+      "kind": "boolean"
+    },
+    "break_on_terminal_punct": {
+      "kind": "boolean"
+    },
+    "min_asr_coverage_ratio": {
+      "kind": "float_range",
+      "low": 0.1,
+      "high": 0.95,
+      "step": 0.05
+    },
+    "gap_hold_max_sec": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.6,
+      "step": 0.02
+    },
+    "breathing_room_sec": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 0.15,
+      "step": 0.005
+    },
+    "base_font_px": {
+      "kind": "integer_range",
+      "low": 20,
+      "high": 120,
+      "step": 2
+    },
+    "min_font_px": {
+      "kind": "integer_range",
+      "low": 14,
+      "high": 72,
+      "step": 2
+    },
+    "base_gap_px": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 16.0,
+      "step": 0.5
+    },
+    "min_gap_px": {
+      "kind": "float_range",
+      "low": 0.0,
+      "high": 8.0,
+      "step": 0.5
+    },
+    "min_fit_ratio": {
+      "kind": "float_range",
+      "low": 0.55,
+      "high": 1.0,
+      "step": 0.05
+    },
+    "play_res_x": {
+      "kind": "integer_range",
+      "low": 640,
+      "high": 3840,
+      "step": 60
+    },
+    "play_res_y": {
+      "kind": "integer_range",
+      "low": 480,
+      "high": 3840,
+      "step": 60
+    },
+    "hud_window_words": {
+      "kind": "integer_range",
+      "low": 4,
+      "high": 80,
+      "step": 4
+    },
+    "hud_min_fuzzy_score": {
+      "kind": "float_range",
+      "low": 0.35,
+      "high": 0.95,
+      "step": 0.05
+    },
+    "quote_escape_mode": {
+      "kind": "choice",
+      "choices": [
+        "backslash",
+        "filtergraph"
+      ]
+    }
+  },
+  "constraints": [
+    {
+      "id": "min_words_lte_target_words",
+      "type": "lte",
+      "left": "min_words_per_cue",
+      "right": "target_words_per_cue"
+    },
+    {
+      "id": "target_words_lte_max_words",
+      "type": "lte",
+      "left": "target_words_per_cue",
+      "right": "max_words_per_cue"
+    },
+    {
+      "id": "min_cue_dur_lt_max_cue_dur",
+      "type": "lt",
+      "left": "min_cue_duration_sec",
+      "right": "max_cue_duration_sec"
+    },
+    {
+      "id": "min_font_lte_base_font",
+      "type": "lte",
+      "left": "min_font_px",
+      "right": "base_font_px"
+    },
+    {
+      "id": "min_gap_lte_base_gap",
+      "type": "lte",
+      "left": "min_gap_px",
+      "right": "base_gap_px"
+    },
+    {
+      "id": "breathing_room_lte_gap_hold",
+      "type": "lte",
+      "left": "breathing_room_sec",
+      "right": "gap_hold_max_sec"
+    }
+  ],
+  "boundary_expansion_policy": {
+    "auto_expand_on_saturation": true,
+    "integer_expansion_factor": 2,
+    "float_expansion_factor": 1.5,
+    "max_generations": 8
+  },
+  "constants": {
+    "tool_name": "caption-geometry-engine",
+    "tool_version": "0.1.0",
+    "json_indent": 2,
+    "exit_code_ok": 0,
+    "exit_code_findings": 1,
+    "exit_code_error": 2,
+    "first_line_number": 1,
+    "hex_radix": 16,
+    "pair_size": 2,
+    "half_factor": 0.5,
+    "percent_scale": 100.0,
+    "time_precision": 3,
+    "ratio_precision": 4,
+    "min_word_span_sec": 0.04,
+    "overlap_epsilon_sec": 0.001,
+    "max_rebalance_passes": 16,
+    "orphan_overflow_words": 1,
+    "orphan_slack_chars": 10,
+    "ms_per_sec": 1000,
+    "cs_per_sec": 100,
+    "seconds_per_minute": 60,
+    "seconds_per_hour": 3600,
+    "srt_hour_digits": 2,
+    "srt_minute_digits": 2,
+    "srt_second_digits": 2,
+    "srt_ms_digits": 3,
+    "ass_cs_digits": 2,
+    "alignment": {
+      "base_char_weight": 1.0,
+      "min_word_weight": 2.0,
+      "terminal_punct_weight": 3.5,
+      "clause_punct_weight": 1.8,
+      "minor_punct_weight": 0.6,
+      "terminal_punct_chars": ".!?",
+      "clause_punct_chars": ",;:",
+      "minor_punct_chars": "-/()[]\"'",
+      "default_span_words_per_sec": 2.6,
+      "min_default_word_sec": 0.12,
+      "sub_chunk_max_lookahead": 6
+    },
+    "font_metrics": {
+      "default_profile": "proportional",
+      "profiles": {
+        "monospace": {
+          "ascent_ratio": 0.9,
+          "descent_ratio": 0.25,
+          "space_ratio": 0.6,
+          "narrow_ratio": 0.6,
+          "normal_ratio": 0.6,
+          "wide_ratio": 0.6,
+          "upper_ratio": 0.6,
+          "digit_ratio": 0.6,
+          "punct_ratio": 0.6,
+          "cjk_ratio": 1.0,
+          "overhang_ratio": 0.05
+        },
+        "proportional": {
+          "ascent_ratio": 0.92,
+          "descent_ratio": 0.26,
+          "space_ratio": 0.28,
+          "narrow_ratio": 0.28,
+          "normal_ratio": 0.54,
+          "wide_ratio": 0.82,
+          "upper_ratio": 0.66,
+          "digit_ratio": 0.56,
+          "punct_ratio": 0.32,
+          "cjk_ratio": 1.0,
+          "overhang_ratio": 0.08
+        }
+      },
+      "narrow_chars": "ilIjtfr1|!.,:;'`",
+      "wide_chars": "mwMW@#%&QGO",
+      "cjk_codepoint_start": 11904,
+      "min_pill_pad_px": 6.0,
+      "pill_compensation_factor": 0.5,
+      "fit_solver_max_iterations": 12,
+      "fit_epsilon_px": 0.25,
+      "font_step_px": 1.0,
+      "gap_step_px": 0.25
+    },
+    "truncation": {
+      "ellipsis": "...",
+      "budgets": [
+        { "label": "compact_mobile", "max_chars": 35 },
+        { "label": "narrow_header", "max_chars": 40 },
+        { "label": "split_panel", "max_chars": 55 },
+        { "label": "standard_card", "max_chars": 60 },
+        { "label": "wide_banner", "max_chars": 70 }
+      ]
+    },
+    "safe_band": {
+      "default": {
+        "left_ratio": 0.08,
+        "top_ratio": 0.78,
+        "right_ratio": 0.92,
+        "bottom_ratio": 0.94
+      },
+      "min_outer_margin_ratio": 0.03,
+      "min_band_height_ratio": 0.05,
+      "min_band_width_ratio": 0.2,
+      "epsilon": 0.0001
+    },
+    "ass_style": {
+      "style_name": "CaptionBand",
+      "progress_style_name": "ProgressBar",
+      "font_name": "DejaVu Sans",
+      "primary_colour": "&H00FFFFFF",
+      "secondary_colour": "&H0000D7FF",
+      "outline_colour": "&H00141414",
+      "back_colour": "&H66000000",
+      "bold_flag": -1,
+      "italic_flag": 0,
+      "underline_flag": 0,
+      "strikeout_flag": 0,
+      "scale_percent": 100,
+      "spacing_px": 0,
+      "angle_deg": 0,
+      "border_style": 1,
+      "outline_px": 3,
+      "shadow_px": 1,
+      "alignment_bottom_center": 2,
+      "alignment_top_left": 7,
+      "encoding": 1,
+      "wrap_style": 0,
+      "dialogue_layer": 0,
+      "progress_track_layer": 10,
+      "progress_fill_layer": 11,
+      "progress_height_ratio": 0.008,
+      "progress_min_height_px": 6,
+      "progress_track_colour": "303030",
+      "progress_track_alpha": "55",
+      "progress_fill_colour": "FFD700",
+      "progress_fill_alpha": "00",
+      "progress_edge": "bottom"
+    },
+    "ffmpeg_escape": {
+      "single_quote_backslash": "\\'",
+      "single_quote_filtergraph": "'\\''",
+      "colon_escaped": "\\:",
+      "backslash_escaped": "\\\\",
+      "comma_escaped": "\\,",
+      "semicolon_escaped": "\\;",
+      "open_bracket_escaped": "\\[",
+      "close_bracket_escaped": "\\]"
+    },
+    "hud_anchor": {
+      "seq_similarity_weight": 0.65,
+      "token_overlap_weight": 0.35,
+      "distance_penalty_per_word": 0.004,
+      "window_length_slack": 2,
+      "min_hud_step_sec": 0.05,
+      "hud_transition_gap_sec": 0.0,
+      "exact_score_threshold": 0.99
+    },
+    "dangling_words": [
+      "a",
+      "an",
+      "the",
+      "to",
+      "of",
+      "and",
+      "or",
+      "for",
+      "in",
+      "on",
+      "at",
+      "is",
+      "with",
+      "but"
+    ]
+  },
+  "regimes": {
+    "default": {
+      "status": "promoted",
+      "min_words_per_cue": 2,
+      "target_words_per_cue": 4,
+      "max_words_per_cue": 6,
+      "max_cue_chars": 38,
+      "min_cue_duration_sec": 0.35,
+      "max_cue_duration_sec": 4.0,
+      "min_cue_gap_sec": 0.02,
+      "max_expand_duration_sec": 0.6,
+      "forbid_single_word_orphan": true,
+      "break_on_terminal_punct": true,
+      "min_asr_coverage_ratio": 0.55,
+      "gap_hold_max_sec": 0.18,
+      "breathing_room_sec": 0.02,
+      "base_font_px": 56,
+      "min_font_px": 34,
+      "base_gap_px": 2.0,
+      "min_gap_px": 0.0,
+      "min_fit_ratio": 0.75,
+      "play_res_x": 1080,
+      "play_res_y": 1920,
+      "hud_window_words": 24,
+      "hud_min_fuzzy_score": 0.6,
+      "quote_escape_mode": "backslash"
+    },
+    "vertical_short": {
+      "status": "verified",
+      "min_words_per_cue": 2,
+      "target_words_per_cue": 3,
+      "max_words_per_cue": 5,
+      "max_cue_chars": 28,
+      "min_cue_duration_sec": 0.3,
+      "max_cue_duration_sec": 3.0,
+      "min_cue_gap_sec": 0.02,
+      "max_expand_duration_sec": 0.5,
+      "forbid_single_word_orphan": true,
+      "break_on_terminal_punct": true,
+      "min_asr_coverage_ratio": 0.6,
+      "gap_hold_max_sec": 0.14,
+      "breathing_room_sec": 0.02,
+      "base_font_px": 64,
+      "min_font_px": 38,
+      "base_gap_px": 2.5,
+      "min_gap_px": 0.0,
+      "min_fit_ratio": 0.7,
+      "play_res_x": 1080,
+      "play_res_y": 1920,
+      "hud_window_words": 20,
+      "hud_min_fuzzy_score": 0.6,
+      "quote_escape_mode": "backslash"
+    },
+    "landscape_broadcast": {
+      "status": "verified",
+      "min_words_per_cue": 2,
+      "target_words_per_cue": 6,
+      "max_words_per_cue": 10,
+      "max_cue_chars": 64,
+      "min_cue_duration_sec": 0.6,
+      "max_cue_duration_sec": 6.0,
+      "min_cue_gap_sec": 0.04,
+      "max_expand_duration_sec": 0.8,
+      "forbid_single_word_orphan": true,
+      "break_on_terminal_punct": true,
+      "min_asr_coverage_ratio": 0.55,
+      "gap_hold_max_sec": 0.22,
+      "breathing_room_sec": 0.03,
+      "base_font_px": 48,
+      "min_font_px": 30,
+      "base_gap_px": 1.5,
+      "min_gap_px": 0.0,
+      "min_fit_ratio": 0.8,
+      "play_res_x": 1920,
+      "play_res_y": 1080,
+      "hud_window_words": 32,
+      "hud_min_fuzzy_score": 0.65,
+      "quote_escape_mode": "filtergraph"
+    },
+    "strict_accessibility": {
+      "status": "evaluated",
+      "min_words_per_cue": 2,
+      "target_words_per_cue": 5,
+      "max_words_per_cue": 8,
+      "max_cue_chars": 42,
+      "min_cue_duration_sec": 0.8,
+      "max_cue_duration_sec": 5.0,
+      "min_cue_gap_sec": 0.05,
+      "max_expand_duration_sec": 1.0,
+      "forbid_single_word_orphan": true,
+      "break_on_terminal_punct": true,
+      "min_asr_coverage_ratio": 0.7,
+      "gap_hold_max_sec": 0.25,
+      "breathing_room_sec": 0.04,
+      "base_font_px": 54,
+      "min_font_px": 36,
+      "base_gap_px": 2.0,
+      "min_gap_px": 0.5,
+      "min_fit_ratio": 0.85,
+      "play_res_x": 1920,
+      "play_res_y": 1080,
+      "hud_window_words": 28,
+      "hud_min_fuzzy_score": 0.7,
+      "quote_escape_mode": "filtergraph"
+    }
+  },
+  "gates": {
+    "allowed_numeric_literals": [0, 1, -1, 0.0, 1.0],
+    "forbidden_dash_codepoints": ["U+2014"],
+    "prohibited_domain_tokens": [
+      "real_estate",
+      "realestate",
+      "mortgage",
+      "parcel",
+      "healthcare",
+      "hospital",
+      "clinical",
+      "fintech",
+      "banking",
+      "ecommerce",
+      "hospitality",
+      "hotel",
+      "retail",
+      "logistics",
+      "shipment",
+      "automotive",
+      "insurance",
+      "telecom",
+      "biotech",
+      "pharma",
+      "legal",
+      "lawsuit",
+      "payroll",
+      "accounting",
+      "brokerage"
+    ]
+  },
+  "ledger": {
+    "default": {
+      "stage": "promoted",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified",
+        "promoted"
+      ]
+    },
+    "vertical_short": {
+      "stage": "verified",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified"
+      ]
+    },
+    "landscape_broadcast": {
+      "stage": "verified",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated",
+        "verified"
+      ]
+    },
+    "strict_accessibility": {
+      "stage": "evaluated",
+      "history": [
+        "represented",
+        "applicable",
+        "proposed",
+        "dispatched",
+        "evaluated"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "caption-geometry-engine"
+version = "0.1.0"
+description = "Pure-stdlib subtitle geometry, orphan-free karaoke rebalancing, exact-script word alignment, libass metric compensation, zero-redraw ASS progress bars, truncation auditing, and monotonic HUD anchoring."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Taylor Amarel" }]
+keywords = ["captions", "subtitles", "ass", "srt", "libass", "karaoke", "alignment", "typography", "ffmpeg", "configuration-grid"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+  "Topic :: Text Processing",
+]
+
+[project.optional-dependencies]
+pillow = ["Pillow>=10"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+caption-geometry-engine = "caption_geometry_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
