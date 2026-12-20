@@ -14,7 +14,7 @@ from caption_geometry_engine.grid_runtime import ConfigError, GridLedger, load_c
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = REPO_ROOT / "src" / "caption_geometry_engine"
-SKILL_FILE = Path("/home/username/.agents/skills/caption-geometry-engine/SKILL.md")
+SKILL_FILE = REPO_ROOT / "SKILL.md"
 
 
 def test_zero_hardcoded_numeric_literals_in_src() -> None:
