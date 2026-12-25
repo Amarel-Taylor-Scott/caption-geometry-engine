@@ -1,0 +1,66 @@
+# caption-geometry-engine
+
+> Pure-stdlib subtitle geometry, orphan-free karaoke rebalancing, exact-script word alignment, libass metric compensation, zero-redraw ASS progress bars, truncation auditing, and monotonic HUD anchoring.
+
+## Summary
+
+- Repository: `Amarel-Taylor-Scott/caption-geometry-engine` (version `0.1.0`)
+- Dependencies: Pure Python stdlib (zero third-party runtime dependencies).
+- Licence: MIT License (`LICENSE`)
+
+## Install and Test
+
+```bash
+git clone https://github.com/Amarel-Taylor-Scott/caption-geometry-engine.git
+cd caption-geometry-engine
+pip install -e .
+PYTHONPATH=src:. python3 -m pytest -q
+```
+
+## CLI Entrypoints
+
+- `caption-geometry-engine` -> `caption_geometry_engine.cli:main` (or `PYTHONPATH=src python3 -m caption_geometry_engine.cli --help`)
+
+## Key Files
+
+- [README.md](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/README.md): Project overview, usage examples, and architecture
+- [SKILL.md](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/SKILL.md): Agent skill instructions and guardrails
+- [ATTRIBUTION_AND_PRIOR_ART.md](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/ATTRIBUTION_AND_PRIOR_ART.md): Clean-room originality and prior-art credits
+- [pyproject.toml](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/pyproject.toml): Package metadata, dependencies, and entrypoints
+- [LICENSE](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/LICENSE): MIT License text
+
+## Module Map
+
+- [src/caption_geometry_engine/__init__.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/__init__.py): Pure-stdlib subtitle geometry, alignment, metric compensation, and HUD anchoring.
+- [src/caption_geometry_engine/__main__.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/__main__.py): Module entrypoint for python3 -m caption_geometry_engine.
+- [src/caption_geometry_engine/aligner.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/aligner.py): Exact-script proportional chunk-to-word timing mapper and fallback timing ladder.
+- [src/caption_geometry_engine/ass_emit.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/ass_emit.py): Zero-redraw ASS vector progress bar, safe FFmpeg escaper, and SRT/ASS emitter.
+- [src/caption_geometry_engine/cli.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/cli.py): Command-line interface for caption-geometry-engine.
+- [src/caption_geometry_engine/gates.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/gates.py): Mechanical conformance gates for numeric literals, naming, and punctuation.
+- [src/caption_geometry_engine/grid_runtime.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/grid_runtime.py): Configuration settings grid runtime with bounds clamping, ledger tracking, and expansion.
+- [src/caption_geometry_engine/hud_anchor.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/hud_anchor.py): Monotonic sliding-window fuzzy HUD word anchoring for timed label transitions.
+- [src/caption_geometry_engine/metrics.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/metrics.py): PIL-to-libass metric compensation, 4-stage width fit solver, and truncation simulator.
+- [src/caption_geometry_engine/rebalancer.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/src/caption_geometry_engine/rebalancer.py): Orphan-free karaoke cue rebalancer with strictly ordered disjoint intervals.
+
+## Configuration Grids and Data
+
+- [config/caption_grid.json](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/config/caption_grid.json): Declarative settings grid / schema
+
+## Tests
+
+- [tests/test_aligner.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_aligner.py): Tests for exact-script proportional alignment and punctuation fallback ladder.
+- [tests/test_ass_emit.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_ass_emit.py): Tests for ASS/SRT emission, zero-redraw progress bar, safe band, and FFmpeg escaping.
+- [tests/test_cli.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_cli.py): End-to-end CLI tests for all caption-geometry-engine subcommands.
+- [tests/test_conformance.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_conformance.py): Mechanical conformance gates: AST zero-magic-literals, domain-agnostic naming, dashes, and grid.
+- [tests/test_hud_anchor.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_hud_anchor.py): Tests for monotonic sliding-window fuzzy HUD word anchoring.
+- [tests/test_metrics.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_metrics.py): Tests for font metric compensation, 4-stage width fit solver, and truncation simulator.
+- [tests/test_rebalancer.py](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/tests/test_rebalancer.py): Tests for orphan-free karaoke cue rebalancing and interval invariants.
+
+## Machine Graph Index
+
+- [graph/items.jsonl](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/graph/items.jsonl): Structured repository index (19 items, one JSON object per line)
+- [graph/connections.jsonl](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/graph/connections.jsonl): Typed belongs_to and related_to graph edges
+
+## Licence
+
+MIT License. See [LICENSE](https://github.com/Amarel-Taylor-Scott/caption-geometry-engine/blob/main/LICENSE).
